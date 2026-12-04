@@ -1024,6 +1024,8 @@ footer a[href^="tel:"]{white-space:nowrap}
 .ds-pane .ph .nm,.ds-card .ph .nm{object-position:left top}
 .ds-stage{aspect-ratio:16/10}
 @media (max-width:640px){.ds-pane .ds-tags{display:none}}
+.stabs button{flex:none}
+@media (max-width:900px){.stabs{justify-content:flex-start;scrollbar-width:none}.stabs::-webkit-scrollbar{display:none}}
 
 /* ===== real NNC work & client logos ===== */
 .cl-ag{background-image:url(img/agora-logo.png)}

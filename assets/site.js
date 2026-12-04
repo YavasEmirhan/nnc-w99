@@ -11,10 +11,10 @@ const services=[
  {t:'Production',d:'On-location photo and video, interviews, events and drone — edited, colored and cut for every format by our own crew.',tags:['Photo & video','Drone','Post-production'],v:'mv-raw-ana-2576'},
  {t:'Social Media',d:'Management and content for Instagram, TikTok, Facebook, LinkedIn, X and Google Business Profile.',tags:['Content calendar','Reels & Stories','Reporting'],v:'mv-cleo-18'},
  {t:'Creative',d:'Campaign graphics, digital ads, menus, catalogs, posters, copy and print.',tags:['Design & copy','Print & delivery'],v:'mi-st-agora-defpump'},
- {t:'Branding',d:'Logo, palette, typography, guidelines, positioning and brand voice.',tags:['Visual identity','Messaging'],v:'v4'},
- {t:'Digital',d:'Responsive websites, landing pages, local SEO and Meta ad campaigns.',tags:['Web & SEO','Meta ads'],v:'v6'},
- {t:'Influence & Partnerships',d:'Creator campaigns and local brand partnerships, from research to review.',tags:['Creators','Partnerships'],v:'v2'},
- {t:'Marketing & Business',d:'Growth plans, research, lead generation and U.S. business setup support.',tags:['Growth plans','LLC & registration'],v:'v4'}
+ {t:'Branding',d:'Logo, palette, typography, guidelines, positioning and brand voice.',tags:['Visual identity','Messaging'],v:'mi-svc-branding'},
+ {t:'Digital',d:'Responsive websites, landing pages, local SEO and Meta ad campaigns.',tags:['Web & SEO','Meta ads'],v:'mv-ds-seo'},
+ {t:'Influence & Partnerships',d:'Creator campaigns and local brand partnerships, from research to review.',tags:['Creators','Partnerships'],v:'mi-svc-influence'},
+ {t:'Marketing & Business',d:'Growth plans, research, lead generation and U.S. business setup support.',tags:['Growth plans','LLC & registration'],v:'mi-svc-business'}
 ];
 const logos=[
  ['a','','img cl-ag','',''],['b','dk','img cl-an','',''],['c','','o','US Sabre Academy',''],
@@ -54,7 +54,7 @@ cf.innerHTML=stories.map(s=>`<div class="cfc"><div class="ph ${s.v}" data-ph="Vi
 $('#tgrid').innerHTML=team.map(([n,r,v])=>`<div class="tm" data-card><div class="ph ${v}" data-ph="Portrait"><div class="zoom"></div></div><div class="n"><b>${n}</b><span>${r}</span><i></i></div></div>`).join('');
 
 const clock='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-$('#blogGrid').innerHTML=`<a href="${posts[0].u}" class="feat" data-r><div class="im"><div class="ph v5" data-ph="Article image"><div class="zoom"></div></div></div><div class="meta">${clock} 5 min read <i></i> ${posts[0].c}</div><h3>${posts[0].t}</h3><p>${posts[0].d}</p><span class="more">Read more ${RIGHT}</span></a><div>${posts.slice(1).map((p,i)=>`<a href="${p.u}" class="post" data-r><div class="im"><div class="ph ${['v2','v3','v4'][i]}"><div class="zoom"></div></div></div><div><div class="meta">${clock} 5 min read <i></i> ${p.c}</div><h3>${p.t}</h3><span class="more">Read more ${RIGHT}</span></div></a>`).join('')}</div>`;
+$('#blogGrid').innerHTML=`<a href="${posts[0].u}" class="feat" data-r><div class="im"><div class="ph mi-blog-local-seo v5" data-ph="Article image"><div class="zoom"></div></div></div><div class="meta">${clock} 5 min read <i></i> ${posts[0].c}</div><h3>${posts[0].t}</h3><p>${posts[0].d}</p><span class="more">Read more ${RIGHT}</span></a><div>${posts.slice(1).map((p,i)=>`<a href="${p.u}" class="post" data-r><div class="im"><div class="ph ${['mi-blog-gbp','mi-blog-meta','mi-blog-business'][i]}"><div class="zoom"></div></div></div><div><div class="meta">${clock} 5 min read <i></i> ${p.c}</div><h3>${p.t}</h3><span class="more">Read more ${RIGHT}</span></div></a>`).join('')}</div>`;
 
 const half=Math.ceil(faqs.length/2);
 const qa=([q,a])=>`<div class="qa"><button type="button" aria-expanded="false">${q}<span class="pl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ans"><p>${a}</p></div></div>`;
