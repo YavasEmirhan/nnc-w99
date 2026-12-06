@@ -1026,6 +1026,49 @@ footer a[href^="tel:"]{white-space:nowrap}
 @media (max-width:640px){.ds-pane .ds-tags{display:none}}
 .stabs button{flex:none}
 @media (max-width:900px){.stabs{justify-content:flex-start;scrollbar-width:none}.stabs::-webkit-scrollbar{display:none}}
+/* narrow screens: a smaller swing keeps the beam on screen all the way down instead of leaving through the side */
+@media (max-width:640px){.bg-beam:not(.corner){--a1:157deg;--a2:184deg}}
+.fpills{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fpills>*{flex:none}
+.pjh{overflow:hidden;overflow:clip}
+.deck-sec{overflow-x:clip}
+
+/* ---------- Our Creative Collective: six departments as colour columns ---------- */
+.ctag{margin-top:16px;color:var(--dim);font:500 1.0625rem/1.5 var(--fb)}
+.ctag span{white-space:nowrap}.ctag b{color:var(--navy);font-weight:700;box-shadow:inset 0 -.5em 0 rgba(240,186,49,.5)}
+.sechead-c .ctag{margin-top:14px}
+.collective{list-style:none;margin:0;padding:0;display:flex;gap:10px;height:440px}
+.cdep{flex:1 1 0;min-width:0;border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  transition:flex-grow .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s;outline-offset:3px}
+.cdep .ci{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none}
+.cdep .ci svg{width:28px;height:28px}
+.cdep h3{font:700 1.375rem/1.12 var(--fh);letter-spacing:-.01em;text-wrap:balance}
+.cdep p{margin-top:10px;font:500 .9375rem/1.4 var(--fb);opacity:.78;max-width:24ch}
+.cdep::after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:5px;border-radius:3px 3px 0 0;background:currentColor;opacity:.9;transform:scaleX(.14);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cdep:hover,.cdep:focus-visible{flex-grow:1.7;box-shadow:0 30px 50px -34px rgba(7,23,38,.75)}
+.cdep:hover::after,.cdep:focus-visible::after{transform:scaleX(1)}
+.c1,.c6{background:#071726;color:#F7F5EF}.c2{background:#0A2541;color:#F7F5EF}.c4{background:#123E6E;color:#F7F5EF}
+.c3{background:#F0BA31;color:#071726}.c5{background:#F7F5EF;color:#0A2541;box-shadow:inset 0 0 0 1px #E3DFD4}
+.c1 .ci,.c2 .ci,.c4 .ci,.c6 .ci{background:rgba(255,255,255,.08);color:#F0BA31}.c1::after,.c2::after,.c4::after,.c6::after{color:#F0BA31}
+.c3 .ci{background:#071726;color:#F0BA31}.c5 .ci{background:#0A2541;color:#F0BA31}.c5::after{color:#F0BA31}
+@media (max-width:1100px){.collective{flex-wrap:wrap;height:auto}.cdep{flex:1 1 30%;min-height:230px}.cdep:hover,.cdep:focus-visible{flex-grow:1}}
+@media (max-width:640px){.collective{flex-direction:column;gap:8px}.cdep{flex:none;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 16px 18px}
+  .cdep .ci{width:46px;height:46px;border-radius:12px}.cdep h3{font-size:1.125rem}.cdep p{margin-top:3px;max-width:none;font-size:.875rem}.cdep::after{left:16px;right:16px;height:4px}.ctag span{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.cdep,.cdep::after{transition:none}}
+/* collective: a real piece of work in each column instead of an icon */
+.collective{height:470px}
+.cdep{padding:12px 12px 22px;gap:18px;justify-content:flex-start}
+.cdep .cm{flex:1 1 auto;min-height:0;border-radius:11px;overflow:hidden;position:relative;background:#071726}
+.cdep .cm .ph{position:absolute;inset:0;border-radius:0}
+.cdep .cm .nm{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.cdep:hover .cm .nm{transform:scale(1.05)}
+.k-growth .cm .nm,.k-web .cm .nm,.k-client .cm .nm{object-position:left top}
+.cdep .ct{padding:0 10px;flex:none}
+.cdep::after{left:22px;right:22px}
+.c5 .cm{box-shadow:0 0 0 1px #E3DFD4}
+@media (max-width:1100px){.collective{height:auto}.cdep{min-height:0}.cdep .cm{flex:none;aspect-ratio:4/3}}
+@media (max-width:640px){.cdep{padding:10px 14px 14px 10px;gap:14px;align-items:center}.cdep .cm{flex:none;width:84px;height:84px;aspect-ratio:auto;border-radius:10px}.cdep .ct{padding:0}}
+.team-photo::before{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(25deg,rgba(7,23,38,.9),rgba(7,23,38,.35) 38%,transparent 60%);z-index:1;pointer-events:none}
+.team-photo h3,.team-photo .badge{z-index:2}
 
 /* ===== real NNC work & client logos ===== */
 .cl-ag{background-image:url(img/agora-logo.png)}

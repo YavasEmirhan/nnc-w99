@@ -51,7 +51,7 @@ $('#logos').innerHTML=logos.map(([a,c,f,n,s])=>(f.startsWith('img')?`<div class=
 const cf=$('#cf');
 cf.innerHTML=stories.map(s=>`<div class="cfc"><div class="ph ${s.v}" data-ph="Video 9:16"></div><span class="brand">nnc</span><div class="cap"><h3>${s.h}</h3><small>${s.n}</small></div><span class="snd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg></span></div>`).join('');
 
-$('#tgrid').innerHTML=team.map(([n,r,v])=>`<div class="tm" data-card><div class="ph ${v}" data-ph="Portrait"><div class="zoom"></div></div><div class="n"><b>${n}</b><span>${r}</span><i></i></div></div>`).join('');
+
 
 const clock='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 $('#blogGrid').innerHTML=`<a href="${posts[0].u}" class="feat" data-r><div class="im"><div class="ph mi-blog-local-seo v5" data-ph="Article image"><div class="zoom"></div></div></div><div class="meta">${clock} 5 min read <i></i> ${posts[0].c}</div><h3>${posts[0].t}</h3><p>${posts[0].d}</p><span class="more">Read more ${RIGHT}</span></a><div>${posts.slice(1).map((p,i)=>`<a href="${p.u}" class="post" data-r><div class="im"><div class="ph ${['mi-blog-gbp','mi-blog-meta','mi-blog-business'][i]}"><div class="zoom"></div></div></div><div><div class="meta">${clock} 5 min read <i></i> ${p.c}</div><h3>${p.t}</h3><span class="more">Read more ${RIGHT}</span></div></a>`).join('')}</div>`;
@@ -294,6 +294,11 @@ add(document.querySelector('#cta'),'bg-beam corner','<i></i>');
 {const hero=document.querySelector('.hero'),svc=document.querySelector('#services');
  if(hero&&svc){const hb=hero.querySelector(':scope > .bg-beam');if(hb)hb.classList.add('long');const cont=add(svc,'bg-beam long cont','<i></i>');
   if(cont){const set=()=>cont.style.setProperty('--oy',(-hero.offsetHeight*1.06)+'px');set();new ResizeObserver(set).observe(hero)}}}
+/* page heroes: carry the beam into the section below, so it does not stop at the hero's edge */
+document.querySelectorAll('.phero').forEach(h=>{let n=h.nextElementSibling;if(n&&n.classList.contains('pin-spacer'))n=n.firstElementChild;
+ if(!n||n.classList.contains('dark')||!/^(SECTION|DIV)$/.test(n.tagName))return;const c=add(n,'bg-beam long cont','<i></i>');if(!c)return;
+ const hb=h.querySelector(':scope > .bg-beam');if(hb)hb.classList.add('long');
+ const set=()=>c.style.setProperty('--oy',(-h.offsetHeight*1.06)+'px');set();new ResizeObserver(set).observe(h)});
 document.querySelectorAll('section.dark').forEach(s=>{if(!s.querySelector('.aur'))add(s,'bg-aurora','<i></i><i></i>')});
 add(document.querySelector('#lead .lead-box'),'bg-aurora soft','<i></i><i></i>');
 /* Color Atelier card: a real photograph of a glass prism splitting light (Kelvinsong, CC0), blended into the card. No animation. */
