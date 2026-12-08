@@ -11,7 +11,7 @@ const services=[
  {t:'Production',d:'On-location photo and video, interviews, events and drone — edited, colored and cut for every format by our own crew.',tags:['Photo & video','Drone','Post-production'],v:'mv-raw-ana-2576'},
  {t:'Social Media',d:'Management and content for Instagram, TikTok, Facebook, LinkedIn, X and Google Business Profile.',tags:['Content calendar','Reels & Stories','Reporting'],v:'mv-cleo-18'},
  {t:'Creative',d:'Campaign graphics, digital ads, menus, catalogs, posters, copy and print.',tags:['Design & copy','Print & delivery'],v:'mi-st-agora-defpump'},
- {t:'Branding',d:'Logo, palette, typography, guidelines, positioning and brand voice.',tags:['Visual identity','Messaging'],v:'mi-svc-branding'},
+ {t:'Branding',d:'Logo, palette, typography, guidelines, positioning and brand voice.',tags:['Visual identity','Messaging'],v:'mi-svc-brandguide'},
  {t:'Digital',d:'Responsive websites, landing pages, local SEO and Meta ad campaigns.',tags:['Web & SEO','Meta ads'],v:'mv-ds-seo'},
  {t:'Influence & Partnerships',d:'Creator campaigns and local brand partnerships, from research to review.',tags:['Creators','Partnerships'],v:'mi-svc-influence'},
  {t:'Marketing & Business',d:'Growth plans, research, lead generation and U.S. business setup support.',tags:['Growth plans','LLC & registration'],v:'mi-svc-business'}
@@ -235,6 +235,9 @@ $$('.nav a,.mm a').forEach(a=>{if(a.dataset.p&&a.dataset.p===PAGE)a.classList.ad
 /* stats count-up */
 {const nums=$$('[data-count]');if(nums.length){const io4=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io4.unobserve(e.target);const el=e.target,to=+el.dataset.count,suf=el.dataset.suf||'';const t0=performance.now();
   (function tick(t){const p=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v+suf;if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});nums.forEach(n=>io4.observe(n))}}
+
+/* projects: portfolio tabs by service */
+{const pt=$$('.ptabs button');if(pt.length){const pp=$$('.ppanel');pt.forEach(b=>b.addEventListener('click',()=>{pt.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});pp.forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.p))}))}}
 /* ================= w99 pointer + auto effects (measured on w99.media) ================= */
 {
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
